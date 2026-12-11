@@ -18,6 +18,12 @@ if (!existsSync(join(root, "spec"))) {
   console.log("spec/ not found: check skipped");
   process.exit(0);
 }
+// The names of the files and headings of the specification, and its own names, are kept with it.
+if (!existsSync(join(root, "spec", "check-spec.json"))) {
+  console.error("spec/check-spec.json not found: it names the files and headings to check");
+  process.exit(1);
+}
+const layout = JSON.parse(readFileSync(join(root, "spec", "check-spec.json"), "utf8"));
 
 const contracts = {
   GedhoControl: "IGedhoControl",
@@ -48,11 +54,11 @@ const required = [
 const sharedOwners = new Set(["Vault, Oracle"]);
 // Names in the specification that are formulas, or belong to others.
 const otherNames = new Set(
-  ("a b e q k x y v fix I I0 S S0 N NAV P B F r c f f_v dq dK A A_aset V qt et qx ex kas kotak batas " +
-    "modal nilai perlu kurang baru bagian rugi harga ETH Aset aset L m P_acuan K " +
-    "B_kas B_piutang N_tutup min max Swap commitBatch desertexit approvedUpgradeNoticePeriod onlyActive VK_DOMAIN_SIZE updateStateRoot isReadyForUpgrade " +
+  ("a b e q k x y v fix I I0 S S0 N NAV P B F r c f f_v dq dK A V qt et qx ex ETH L m K " +
+    layout.otherNames +
+    " min max Swap commitBatch desertexit approvedUpgradeNoticePeriod onlyActive VK_DOMAIN_SIZE updateStateRoot isReadyForUpgrade " +
     "total_asset_value unrealized_pnl position_value collateral position updatedAt "  +
-    "upgradeToAndCall CallScheduled CallExecuted Cancelled Upgraded transfer transferFrom approve permit DOMAIN_SEPARATOR Transfer gabung fill perlu_aset perlu_kas kembali_aset reduce_only f323a76 kas_vault kas_b Pr Sr").split(" "),
+    "upgradeToAndCall CallScheduled CallExecuted Cancelled Upgraded transfer transferFrom approve permit DOMAIN_SEPARATOR Transfer fill reduce_only f323a76 Pr Sr").split(" "),
 );
 // ERC-20 events are described in prose, not in the list.
 const tokenEvents = new Set(["Transfer", "Approval"]);
@@ -83,7 +89,7 @@ const compare = (what, expected, found) => {
 
 const access = {};
 let section = "";
-for (const line of spec("akses.md").split("\n")) {
+for (const line of spec(layout.access).split("\n")) {
   if (line.startsWith("## ")) section = line.slice(3).trim();
   else if (contracts[section]) (access[section] ??= []).push(line);
 }
@@ -112,7 +118,7 @@ const parts = {
   VaultExtension: functionsOf(fileArtifact("IGedhoVault.sol", "IVaultExtension")),
   VaultWindDown: functionsOf(fileArtifact("IGedhoVault.sol", "IVaultWindDown")),
 };
-const partRows = rows(spec("README.md").split("## GedhoVault tiga bagian")[1] ?? "").filter(
+const partRows = rows(spec(layout.parts.file).split(layout.parts.heading)[1] ?? "").filter(
   (cells) => parts[cells[0]],
 );
 const listedParts = {};
@@ -127,7 +133,7 @@ for (const [part, found] of Object.entries(parts)) {
 const allEvents = new Set(
   Object.keys(contracts).flatMap((c) => [...names(c, "event")].filter((n) => !tokenEvents.has(n))),
 );
-const eventRows = rows(spec("kejadian.md").split("## Daftar")[1] ?? "").slice(1);
+const eventRows = rows(spec(layout.events.file).split(layout.events.heading)[1] ?? "").slice(1);
 compare("events", allEvents, new Set(eventRows.flatMap((cells) => quoted(cells[1]))));
 for (const [owner, cell] of eventRows) {
   if (!contracts[owner]) {
@@ -150,7 +156,7 @@ for (const contract of Object.keys(contracts)) {
 const guarded = new Map();
 // Views that state an invariant themselves. Everything else that guards one changes state.
 const guardingViews = new Set(["nav", "equity", "packValues", "simulateReport"]);
-for (const cells of rows(spec("invarian.md"))) {
+for (const cells of rows(spec(layout.invariants))) {
   if (!/^[IT]\d+$/.test(cells[0])) continue;
   const cell = cells[2];
   const listed = [...cell.matchAll(/`(\w+)\.(\w+)`/g)].map((m) => [m[1], m[2]]);

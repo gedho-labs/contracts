@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Local JSON-RPC proxy for Robinhood Chain that bypasses DNS hijacking.
 //
-// Indonesian ISPs (Internet Positif) hijack plain DNS for robinhood.com, so forge, cast,
+// Some ISPs hijack plain DNS for robinhood.com, so forge, cast,
 // anvil and viem fail with certificate or name errors. This proxy resolves the upstream
 // host through Cloudflare DNS-over-HTTPS and forwards requests with the correct SNI.
 //

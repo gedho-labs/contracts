@@ -29,7 +29,7 @@ contract LighterCodecV2 is LighterCodec {
     }
 }
 
-/// @notice The commands of Dokumen Teknis 10.1 that have no receiver, and the upgrade of the codec.
+/// @notice The Lighter commands that have no receiver, and the upgrade of the codec.
 contract LighterCodecTest is MarketSetup {
     GedhoMarket internal market;
     ILighterCodec internal codec;

@@ -10,7 +10,7 @@ reach of the named actors:
 
   P1  reports + operator + public : Normal, nothing open, nothing held
   P2  reports + public            : an exit can be closed or is final (the operator only reports)
-  P3  reports + public            : Darurat always ends in NoShort, once Admin started it
+  P3  reports + public            : an emergency exit always ends in NoShort, once Admin started it
   P4  reports + operator + public : during a pause, every open round still finishes, without waiting for
                                     the pause to end (the guardian pauses, Admin or time end it)
 
