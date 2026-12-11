@@ -1,0 +1,27 @@
+cache/
+out/
+
+# Broadcast logs: keep real deployments, drop local and dry runs
+/broadcast/*/31337/
+/broadcast/**/dry-run/
+
+# Env and secrets
+.env
+.env.*
+!.env.example
+*.key
+keystore/
+
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+
+__pycache__/
+
+# Deployments on a local fork
+/deployments/local/
+
+/broadcast
+# Specification: kept private, never pushed
+/spec/

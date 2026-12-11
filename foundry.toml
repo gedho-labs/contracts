@@ -1,0 +1,62 @@
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.33"
+# Robinhood Chain (Arbitrum Nitro) executes Osaka opcodes; OpenZeppelin 5.7 uses CLZ in Math.sol.
+evm_version = "osaka"
+optimizer = true
+# The vault is close to the size limit of a contract.
+optimizer_runs = 200
+via_ir = true
+# Tests compare the storage of both contracts of the code of the vault.
+extra_output = ["storageLayout"]
+# The OpenZeppelin validator reads the storage of upgradeable contracts from the build info.
+ast = true
+build_info = true
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/",
+]
+# Files of the markets, only to read.
+fs_permissions = [
+  { access = "read", path = "./markets" },
+  { access = "read", path = "./test/fixtures" },
+  # Artifacts, to check every function and the storage of the vault.
+  { access = "read", path = "./out" },
+]
+# Fork suites only run with FOUNDRY_PROFILE=fork.
+no_match_contract = "Fork"
+
+[profile.default.fuzz]
+runs = 256
+
+[profile.default.invariant]
+runs = 64
+depth = 64
+fail_on_revert = true
+
+[profile.ci.fuzz]
+runs = 1_000
+
+# Fork tests against Robinhood Chain mainnet (4663), read-only: `FOUNDRY_PROFILE=fork forge test`.
+# The public RPC keeps about 10 minutes of state, so the fork follows the latest block.
+[profile.fork]
+eth_rpc_url = "robinhood"
+match_contract = "Fork"
+no_match_contract = "^$"
+
+[rpc_endpoints]
+robinhood = "${RPC_URL}"
+
+[fmt]
+line_length = 100
+tab_width = 4
+bracket_spacing = false
+int_types = "long"
+quote_style = "double"
+number_underscore = "thousands"
+sort_imports = true

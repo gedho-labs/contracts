@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Pinned: formatting and gas accounting change between Foundry releases.
+  FOUNDRY_VERSION: v1.10.1
+
+jobs:
+  check:
+    name: Format, build, test
+    runs-on: ubuntu-latest
+    env:
+      FOUNDRY_PROFILE: ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: ${{ env.FOUNDRY_VERSION }}
+      - run: forge fmt --check
+      # Not --sizes: it fails above the 24,576 bytes of Ethereum. VaultCodeSize.t.sol checks 45 KB.
+      - run: forge build
+      # abi/ is what the indexer, the backend and the frontend read.
+      - run: node tools/export-abi.mjs --check
+      - run: node --test tools/tools.test.mjs
+      # Storage and initializers of upgradeable contracts.
+      - run: tools/check-upgrades.sh
+      - run: node tools/check-spec.mjs
+      - run: python3 tools/model.py
+      - run: python3 tools/model_edges.py
+      - run: python3 tools/model_states.py
+      - run: forge test -vvv
+
+  fork:
+    name: Fork tests (Robinhood Chain 4663)
+    runs-on: ubuntu-latest
+    env:
+      FOUNDRY_PROFILE: fork
+      RPC_URL: ${{ secrets.RPC_URL || 'https://rpc.mainnet.chain.robinhood.com' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: ${{ env.FOUNDRY_VERSION }}
+      - run: forge test -vvv
+      - name: Simulate market install script
+        env:
+          MARKET_FILE: markets/ETH.json
+          SECOND_REPORTER: "0x00000000000000000000000000000000000000a1"
+          ADMIN: "0x00000000000000000000000000000000000000a2"
+          GUARDIAN: "0x00000000000000000000000000000000000000a3"
+          TREASURY: "0x00000000000000000000000000000000000000a4"
+          FEE: "100000000000000000"
+          LIGHTER_MARKET_ID: "0"
+          LIGHTER_SIZE_DECIMALS: "4"
+          LIGHTER_PRICE_DECIMALS: "2"
+          LIGHTER_MAINTENANCE_MARGIN_BPS: "120"
+        run: >
+          forge script script/Deploy.s.sol --rpc-url "$RPC_URL"
+          --sender 0x00000000000000000000000000000000000000a2
+      - name: Simulate BTC market install script
+        env:
+          MARKET_FILE: markets/BTC.json
+          SECOND_REPORTER: "0x00000000000000000000000000000000000000a1"
+          ADMIN: "0x00000000000000000000000000000000000000a2"
+          GUARDIAN: "0x00000000000000000000000000000000000000a3"
+          TREASURY: "0x00000000000000000000000000000000000000a4"
+          FEE: "100000000000000000"
+          LIGHTER_MARKET_ID: "1"
+          LIGHTER_SIZE_DECIMALS: "5"
+          LIGHTER_PRICE_DECIMALS: "1"
+          LIGHTER_MAINTENANCE_MARGIN_BPS: "120"
+        run: >
+          forge script script/Deploy.s.sol --rpc-url "$RPC_URL"
+          --sender 0x00000000000000000000000000000000000000a2

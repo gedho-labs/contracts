@@ -1,0 +1,257 @@
+[
+  {
+    "type": "error",
+    "name": "BadAddress",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadAmount",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadDecimals",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadFundingLimit",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadLabel",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadLiquidationMargin",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadPrice",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadRises",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "BadTolerance",
+    "inputs": []
+  },
+  {
+    "type": "error",
+    "name": "LotTooLarge",
+    "inputs": []
+  },
+  {
+    "type": "function",
+    "name": "label",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "string",
+        "internalType": "string"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "maxValue",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "shortLot",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "terms",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "tuple",
+        "internalType": "struct MarketTerms",
+        "components": [
+          {
+            "name": "label",
+            "type": "string",
+            "internalType": "string"
+          },
+          {
+            "name": "asset",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "priceFeed",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "pool",
+            "type": "address",
+            "internalType": "address"
+          },
+          {
+            "name": "lighterMarket",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "lighterSizeDecimals",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "lighterPriceDecimals",
+            "type": "uint8",
+            "internalType": "uint8"
+          },
+          {
+            "name": "maintenanceMarginBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "fundingLimitHour",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "fundingLimitDay",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "fundingLimitMonth",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "positionTolerance",
+            "type": "uint128",
+            "internalType": "uint128"
+          },
+          {
+            "name": "fillPriceToleranceBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "liquidationMarginBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "maxPriceAge",
+            "type": "uint32",
+            "internalType": "uint32"
+          },
+          {
+            "name": "twapToleranceBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "swapToleranceBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "contractOrderToleranceBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "adjustRiseBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "guardRiseBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "emergencyRiseBps",
+            "type": "uint16",
+            "internalType": "uint16"
+          },
+          {
+            "name": "seedDeposit",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "seedCollateral",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "minDeposit",
+            "type": "uint64",
+            "internalType": "uint64"
+          },
+          {
+            "name": "yieldPoolStartPrice",
+            "type": "uint64",
+            "internalType": "uint64"
+          }
+        ]
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "usdg",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "address",
+        "internalType": "address"
+      }
+    ],
+    "stateMutability": "view"
+  },
+  {
+    "type": "function",
+    "name": "valueScale",
+    "inputs": [],
+    "outputs": [
+      {
+        "name": "",
+        "type": "uint256",
+        "internalType": "uint256"
+      }
+    ],
+    "stateMutability": "view"
+  }
+]
